@@ -102,7 +102,9 @@ export default function AboutPage() {
               <a href="https://linearb.io" target="_blank" rel="noopener noreferrer" className="about-inline-link">LinearB</a>, and{" "}
               <a href="https://hazelcast.com" target="_blank" rel="noopener noreferrer" className="about-inline-link">Hazelcast</a> that
               meant developer portals, onboarding flows, and programs that turned engineers into
-              advocates. Outside work, it means the{" "}
+              advocates. At{" "}
+              <a href="https://www.mirantis.com" target="_blank" rel="noopener noreferrer" className="about-inline-link">Mirantis</a>, it means
+              making AI inference infrastructure make sense to the teams who run it. Outside work, it means the{" "}
               <a href="https://miakingtide.com/books/" target="_blank" rel="noopener noreferrer" className="about-inline-link">Mia Kingtide Ocean Adventures</a>{" "}
               series, where a 12-year-old dives Monterey Bay, sails to the Sea of Cortez, and
               fights to protect the ocean. The marine biology is reviewed by scientists at{" "}
@@ -300,13 +302,13 @@ export default function AboutPage() {
           <div className="about-section-eyebrow" style={{ marginTop: 42 }}>The Four Novels</div>
           <div className="about-mia-covers about-mia-covers--art-only">
             {[
-              { title: "The Octopus' Gift", img: "https://miakingtide.com/media/books/the-octopus-gift.jpg", link: "https://miakingtide.com/books/the-octopus-gift/" },
-              { title: "Guardian of the Coast", img: "https://miakingtide.com/media/books/guardian-of-the-coast.jpg", link: "https://miakingtide.com/books/guardian-of-the-coast/" },
-              { title: "Journey to the Sea of Cortez", img: "https://miakingtide.com/media/books/journey-to-the-sea-of-cortez.jpg", link: "https://miakingtide.com/books/journey-to-the-sea-of-cortez/" },
-              { title: "The Vanishing Sanctuary", img: "https://miakingtide.com/media/books/the-vanishing-sanctuary.jpg", link: "https://miakingtide.com/books/the-vanishing-sanctuary/" },
+              { title: "The Octopus' Gift", img: "/covers/mia/the-octopus-gift.webp", w: 520, h: 832, link: "https://miakingtide.com/books/the-octopus-gift/" },
+              { title: "Guardian of the Coast", img: "/covers/mia/guardian-of-the-coast.webp", w: 520, h: 832, link: "https://miakingtide.com/books/guardian-of-the-coast/" },
+              { title: "Journey to the Sea of Cortez", img: "/covers/mia/journey-to-the-sea-of-cortez.webp", w: 520, h: 832, link: "https://miakingtide.com/books/journey-to-the-sea-of-cortez/" },
+              { title: "The Vanishing Sanctuary", img: "/covers/mia/the-vanishing-sanctuary.webp", w: 520, h: 832, link: "https://miakingtide.com/books/the-vanishing-sanctuary/" },
             ].map((book) => (
               <a key={book.title} href={book.link} target="_blank" rel="noopener noreferrer" aria-label={`Explore ${book.title} on Mia Kingtide`} className="about-book-cover-link about-book-cover-link--art-only">
-                <Image src={book.img} alt={`Cover of ${book.title}`} width={420} height={630} unoptimized className="about-book-cover about-book-cover--art-only" />
+                <Image src={book.img} alt={`Cover of ${book.title}`} width={book.w} height={book.h} className="about-book-cover about-book-cover--art-only" />
               </a>
             ))}
           </div>
@@ -315,13 +317,13 @@ export default function AboutPage() {
           <div className="about-section-eyebrow" style={{ marginTop: 48 }}>Coloring &amp; Ocean Explorer Books</div>
           <div className="about-mia-covers about-mia-covers--art-only">
             {[
-              { title: "Ocean Adventure Coloring Book", img: "https://miakingtide.com/media/books/ocean-adventure-coloring-book.jpg", link: "https://miakingtide.com/books/activity/ocean-adventure-coloring-book/" },
-              { title: "Ocean Explorer Activities", img: "https://miakingtide.com/media/books/ocean-explorer-activities.jpg", link: "https://miakingtide.com/books/activity/ocean-explorer-activities/" },
-              { title: "Ocean Explorer Field Log", img: "https://miakingtide.com/media/books/ocean-explorer-field-log.jpg", link: "https://miakingtide.com/books/activity/ocean-explorer-field-log/" },
-              { title: "Ocean Explorer Lab", img: "https://miakingtide.com/media/covers/ocean-explorer-lab.jpg", link: "https://miakingtide.com/books/activity/ocean-explorer-lab/" },
+              { title: "Ocean Adventure Coloring Book", img: "/covers/mia/ocean-adventure-coloring-book.webp", w: 520, h: 670, link: "https://miakingtide.com/books/activity/ocean-adventure-coloring-book/" },
+              { title: "Ocean Explorer Activities", img: "/covers/mia/ocean-explorer-activities.webp", w: 520, h: 660, link: "https://miakingtide.com/books/activity/ocean-explorer-activities/" },
+              { title: "Ocean Explorer Field Log", img: "/covers/mia/ocean-explorer-field-log.webp", w: 520, h: 710, link: "https://miakingtide.com/books/activity/ocean-explorer-field-log/" },
+              { title: "Ocean Explorer Lab", img: "/covers/mia/ocean-explorer-lab.webp", w: 520, h: 744, link: "https://miakingtide.com/books/activity/ocean-explorer-lab/" },
             ].map((book) => (
               <a key={book.title} href={book.link} target="_blank" rel="noopener noreferrer" aria-label={`Explore ${book.title} on Mia Kingtide`} className="about-book-cover-link about-book-cover-link--art-only">
-                <Image src={book.img} alt={`Cover of ${book.title}`} width={420} height={630} unoptimized className="about-book-cover about-book-cover--art-only" />
+                <Image src={book.img} alt={`Cover of ${book.title}`} width={book.w} height={book.h} className="about-book-cover about-book-cover--art-only" />
               </a>
             ))}
           </div>

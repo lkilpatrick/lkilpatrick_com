@@ -2,7 +2,7 @@ export const personalInfo = {
   name: "Luke Kilpatrick",
   title: "Technology Executive · Applied AI Builder · Developer Experience Leader",
   tagline:
-    "Building technology, developer platforms, adoption systems, and communities since 1996 — including work at Atlassian, Nutanix, Hazelcast, LinearB, and Harness.",
+    "Building technology, developer platforms, adoption systems, and communities since 1996 — including work at Atlassian, Nutanix, Hazelcast, LinearB, Harness, and Mirantis.",
   intro:
     "I build technology and the systems that make it successful — from production applications and AI systems to the organizational strategy required to get them adopted.",
   location: "SF Bay Area, CA",
@@ -31,9 +31,9 @@ export const aiLeadership = {
 };
 
 export const publicService = {
-  title: "Candidate for Sand City City Council · 2026",
+  title: "Sand City Councilmember-Elect · Elected November 2026",
   description:
-    "Public service alongside my technology career, with an interest in economic development, effective government, and the responsible use of technology.",
+    "Elected to the Sand City City Council in November 2026 and taking office in December. Public service alongside my technology career, with a focus on economic development, effective government, and the responsible use of technology.",
   link: "https://kilpatrick4sandcity.org",
 };
 
@@ -286,7 +286,7 @@ export const onboardingDocs = {
       link: "https://kilpatrick4sandcity.org/",
       org: "SAND CITY — 2026 LOCAL CAMPAIGN",
       description:
-        "Researched, designed and built my own Sand City Council campaign website without an agency. The site brought my background, years of local advocacy and detailed positions into one accessible resource for residents, with ways to make contact and share input. I believe the website contributed to my campaign result by helping residents evaluate my candidacy; the November 2026 count was still awaiting certification when this portfolio was updated. The site is evolving into an ongoing civic feedback channel.",
+        "Researched, designed and built my own Sand City Council campaign website without an agency. The site brought my background, years of local advocacy and detailed positions into one accessible resource for residents, with ways to make contact and share input. I believe the website helped residents evaluate my candidacy and contributed to winning a council seat; the November 2026 results were certified on November 25. The site is evolving into an ongoing civic feedback channel.",
       primaryLinkText: "View Campaign Site",
     },
     {
@@ -361,6 +361,16 @@ export const onboardingDocs = {
 };
 
 export const technicalContent = [
+  {
+    id: 6,
+    org: "MIRANTIS",
+    title: "One AI Cloud, More Ways to Serve Customers: Meet Token Factory",
+    link: "https://www.mirantis.com/blog/one-ai-cloud-more-ways-to-serve-customers-meet-token-factory/",
+    description:
+      "Introduces Mirantis Token Factory, the operational layer for managed AI inference on GPU clouds — with a demo of open-weight models deployed on an NVIDIA GB300 NVL72 system and the direct, dedicated, and inference-broker models providers use to serve customers. Part one of a series.",
+    tag: "Blog",
+    tagColor: "blue" as const,
+  },
   {
     id: 3,
     org: "DUPLOCLOUD",

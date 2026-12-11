@@ -26,6 +26,11 @@ const SCREENSHOTS = [
 
   // ── Content tab ────────────────────────────────────────────────────────────
   {
+    name: "content-mirantis-token-factory.jpg",
+    url: "https://www.mirantis.com/blog/one-ai-cloud-more-ways-to-serve-customers-meet-token-factory/",
+    waitFor: "domcontentloaded",
+  },
+  {
     name: "content-ai-agent-boats.jpg",
     url: "https://pitterpatterdiving.com/i-built-an-ai-agent-that-monitors-my-boats-while-i-sleep-and-you-can-use-it-too/",
     waitFor: "domcontentloaded",
