@@ -11,6 +11,26 @@ const TO_EMAIL = "luke@lukek.ca";
 const FROM_EMAIL = `luke@${MAILGUN_DOMAIN}`;
 const MAILGUN_URL = `https://api.mailgun.net/v3/${MAILGUN_DOMAIN}/messages`;
 
+const MAX_NAME = 200;
+const MAX_EMAIL = 320;
+const MAX_MESSAGE = 10000;
+const EMAIL_RE = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/;
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+// For values placed in email headers (From display name, Subject): drop line
+// breaks and the characters that delimit an address.
+function sanitizeHeader(value: string): string {
+  return value.replace(/[\r\n<>"]/g, " ").replace(/\s+/g, " ").trim();
+}
+
 export const sendContactEmail = onRequest({ secrets: [mailgunApiKey], invoker: "public" }, async (req, res) => {
   res.set("Access-Control-Allow-Origin", "*");
   res.set("Access-Control-Allow-Methods", "POST, OPTIONS");
@@ -26,27 +46,41 @@ export const sendContactEmail = onRequest({ secrets: [mailgunApiKey], invoker: "
     return;
   }
 
-  const { name, email, message } = req.body as {
-    name?: string;
-    email?: string;
-    message?: string;
-  };
+  const raw = (req.body ?? {}) as Record<string, unknown>;
+  const name = typeof raw.name === "string" ? raw.name.trim() : "";
+  const email = typeof raw.email === "string" ? raw.email.trim() : "";
+  const message = typeof raw.message === "string" ? raw.message.trim() : "";
 
   if (!name || !email || !message) {
     res.status(400).json({ error: "Missing required fields: name, email, message" });
     return;
   }
 
+  if (name.length > MAX_NAME || email.length > MAX_EMAIL || message.length > MAX_MESSAGE) {
+    res.status(400).json({ error: "One or more fields are too long" });
+    return;
+  }
+
+  if (!EMAIL_RE.test(email)) {
+    res.status(400).json({ error: "Invalid email address" });
+    return;
+  }
+
+  const headerName = sanitizeHeader(name) || "Someone";
+  const safeName = escapeHtml(name);
+  const safeEmail = escapeHtml(email);
+  const safeMessage = escapeHtml(message).replace(/\r?\n/g, "<br/>");
+
   try {
     const auth = Buffer.from(`api:${mailgunApiKey.value().trim()}`).toString("base64");
 
     const body = new URLSearchParams({
-      from: `${name} via lkilpatrick.com <${FROM_EMAIL}>`,
+      from: `"${headerName} via lkilpatrick.com" <${FROM_EMAIL}>`,
       to: TO_EMAIL,
       "h:Reply-To": email,
-      subject: `New contact from ${name}`,
+      subject: `New contact from ${headerName}`,
       text: `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
-      html: `<p><strong>Name:</strong> ${name}</p><p><strong>Email:</strong> <a href="mailto:${email}">${email}</a></p><br/><p><strong>Message:</strong></p><p>${message.replace(/\n/g, "<br/>")}</p>`,
+      html: `<p><strong>Name:</strong> ${safeName}</p><p><strong>Email:</strong> <a href="mailto:${safeEmail}">${safeEmail}</a></p><br/><p><strong>Message:</strong></p><p>${safeMessage}</p>`,
     });
 
     const response = await fetch(MAILGUN_URL, {
