@@ -261,7 +261,7 @@ export default function AboutPage() {
 
               <div className="about-mia-stats">
                 <div className="about-mini-stat"><strong>4</strong> novels</div>
-                <div className="about-mini-stat"><strong>3</strong> Ocean Explorer books (Lab coming Nov 21)</div>
+                <div className="about-mini-stat"><strong>3</strong> Ocean Explorer books</div>
                 <div className="about-mini-stat"><strong>1</strong> ocean coloring book</div>
                 <div className="about-mini-stat"><strong>4</strong> audiobooks on Spotify</div>
                 <div className="about-mini-stat"><strong>1,300+</strong> copies sold</div>
