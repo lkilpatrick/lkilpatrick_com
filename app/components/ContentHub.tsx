@@ -7,7 +7,7 @@ import { technicalContent, videos } from "../data/portfolio";
 
 const WRITING_SCREENSHOTS: Record<number, string> = {
   1: "/screenshots/content-ai-agent-boats.jpg",
-  6: "/screenshots/content-ai-agent-boats.jpg",
+  6: "/screenshots/content-mirantis-token-factory.jpg",
   2: "/screenshots/content-duplocloud-prompts.webp",
   3: "/screenshots/content-duplocloud-paas.webp",
   4: "/screenshots/content-linearb-hacktoberfest.jpg",

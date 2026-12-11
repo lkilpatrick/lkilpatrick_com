@@ -11,6 +11,7 @@ const COMPANIES = [
   { label: "Hazelcast", href: "https://hazelcast.com/" },
   { label: "LinearB", href: "https://linearb.io/" },
   { label: "Harness", href: "https://www.harness.io/" },
+  { label: "Mirantis", href: "https://www.mirantis.com/" },
 ];
 
 export default function Hero() {
@@ -43,7 +44,7 @@ export default function Hero() {
             <div className="hero-byline">— <a href="/about" className="hero-byline-link">Luke Kilpatrick</a></div>
 
             <p className="hero-sub">
-              I build technology and the systems that make it successful. Since 1996, I&apos;ve worked across engineering, developer platforms, developer experience, product marketing, and community at Atlassian, Nutanix, Hazelcast, LinearB, and Harness.
+              I build technology and the systems that make it successful. Since 1996, I&apos;ve worked across engineering, developer platforms, developer experience, product marketing, and community at Atlassian, Nutanix, Hazelcast, LinearB, Harness, and Mirantis.
             </p>
             <p className="hero-sub" style={{ marginTop: 12 }}>
               I still build — from production applications and AI systems to the organizational strategy required to get them adopted.
