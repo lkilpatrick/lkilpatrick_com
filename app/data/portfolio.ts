@@ -257,6 +257,19 @@ export const contentPreviews = [
 export const onboardingDocs = {
   highlights: [
     {
+      label: "Live 3D Simulation · Applied AI · Ocean Education",
+      title: "Mia Kingtide's Great Tide Pool",
+      link: "https://miakingtide.com/tidepool/",
+      org: "MIA KINGTIDE: INTERACTIVE",
+      description:
+        "A living 3D model of the Great Tide Pool in Pacific Grove that anyone can explore in a web browser. I mapped the pool from NOAA coastal survey lidar, then placed the smaller rocks from my own photos and underwater footage shot at extreme low and high tide. The tide rises and falls, four nudibranch species graze on their real prey, and three East Pacific red octopuses hunt, carry food back to their dens and change color. Built in Three.js, with the engine adapted from Robin Witzner's MIT-licensed Cloud Forest simulation. I wrote it with Claude Code and ChatGPT Codex, and did the direction, the marine biology research, the field footage and the testing myself. It started from wanting to show the ocean to kids who live far from it, since the Mia Kingtide books begin in a tide pool. As far as I know, no one else has built a researched, explorable ecosystem like this to go with a book series.",
+      primaryLinkText: "Explore the Tide Pool",
+      secondaryLink: {
+        text: "Watch the Walkthrough",
+        href: "https://youtu.be/pto-LpvfprA",
+      },
+    },
+    {
       label: "Website Rebuild · Marketing Transformation",
       title: "Sanctuary Cruises",
       link: "https://sanctuarycruises.com",
@@ -426,6 +439,15 @@ export const technicalContent = [
 export type EmbedType = "youtube" | "vimeo" | "link";
 
 export const videos = [
+  {
+    id: 9,
+    org: "MIA KINGTIDE: INTERACTIVE",
+    title: "The Great Tide Pool: Video Walkthrough",
+    link: "https://youtu.be/pto-LpvfprA",
+    description: "A tour of the live 3D Great Tide Pool I built for the Mia Kingtide books: real rocks mapped from NOAA survey data, moving tides, and animals that feed, hide and hunt.",
+    embedType: "youtube" as EmbedType,
+    embedId: "pto-LpvfprA",
+  },
   {
     id: 1,
     org: "THE TECH INTERACTIVE",

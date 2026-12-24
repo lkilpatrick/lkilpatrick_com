@@ -51,6 +51,7 @@ export default function Hero() {
             </p>
 
             <div className="hero-proof-chips">
+              <a href="/work#latest-websites" className="hero-chip hero-chip--bold">Built a Live 3D Tide Pool</a>
               <a href="/impact" className="hero-chip hero-chip--bold">Atlassian Marketplace: $500K → $250M</a>
               <a href="/work#latest-websites" className="hero-chip hero-chip--amber">Sanctuary Cruises: 98% YoY Business Growth</a>
               <a href="/work#docs" className="hero-chip hero-chip--blue">Built nutanix.dev from Zero</a>
