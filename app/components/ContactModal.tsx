@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { trackEvent } from "../lib/analytics";
 
 interface ContactModalProps {
   isOpen: boolean;
@@ -18,6 +19,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
 
   useEffect(() => {
     if (isOpen) {
+      trackEvent("contact_open");
       setTimeout(() => nameRef.current?.focus(), 50);
       document.body.style.overflow = "hidden";
     } else {
@@ -44,14 +46,17 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
         body: JSON.stringify({ name, email, message }),
       });
       if (res.ok) {
+        trackEvent("generate_lead", { form_name: "contact" });
         setStatus("success");
         setName("");
         setEmail("");
         setMessage("");
       } else {
+        trackEvent("contact_error", { form_name: "contact" });
         setStatus("error");
       }
     } catch {
+      trackEvent("contact_error", { form_name: "contact" });
       setStatus("error");
     }
   };
