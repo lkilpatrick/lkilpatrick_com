@@ -2,7 +2,7 @@ export const personalInfo = {
   name: "Luke Kilpatrick",
   title: "Technology Executive · Applied AI Builder · Developer Experience Leader",
   tagline:
-    "Building technology, developer platforms, adoption systems, and communities since 1996 — including work at Atlassian, Nutanix, Hazelcast, LinearB, Harness, and Mirantis.",
+    "Building technology, developer platforms, adoption systems, and communities since 1996, including work at Atlassian, Nutanix, Hazelcast, LinearB, and Harness, and client work for Mirantis.",
   intro:
     "I build technology and the systems that make it successful — from production applications and AI systems to the organizational strategy required to get them adopted.",
   location: "SF Bay Area, CA",
@@ -375,8 +375,28 @@ export const onboardingDocs = {
 
 export const technicalContent = [
   {
+    id: 8,
+    org: "MIRANTIS · CLIENT WORK",
+    title: "Dedicated AI Inference for Customers Who Need Predictable Performance",
+    link: "https://www.mirantis.com/blog/dedicated-ai-inference-for-customers/",
+    description:
+      "Part three of the Token Factory series. Shows how an AI cloud provider can offer dedicated endpoints with predictable throughput to the customers who need them, alongside shared instances that scale with demand, all on the same GPU infrastructure.",
+    tag: "Blog",
+    tagColor: "blue" as const,
+  },
+  {
+    id: 7,
+    org: "MIRANTIS · CLIENT WORK",
+    title: "When AI Demand Spikes, What Happens Behind the API?",
+    link: "https://www.mirantis.com/blog/when-ai-demand-spikes-what-happens-behind-the-api-/",
+    description:
+      "Part two of the Token Factory series. Explains why a single model instance queues requests as traffic grows, then walks through a demo where simulated agent traffic rises and Token Factory launches more model instances across the GPU fleet.",
+    tag: "Blog",
+    tagColor: "blue" as const,
+  },
+  {
     id: 6,
-    org: "MIRANTIS",
+    org: "MIRANTIS · CLIENT WORK",
     title: "One AI Cloud, More Ways to Serve Customers: Meet Token Factory",
     link: "https://www.mirantis.com/blog/one-ai-cloud-more-ways-to-serve-customers-meet-token-factory/",
     description:
@@ -447,6 +467,15 @@ export const videos = [
     description: "A tour of the live 3D Great Tide Pool I built for the Mia Kingtide books: real rocks mapped from NOAA survey data, moving tides, and animals that feed, hide and hunt.",
     embedType: "youtube" as EmbedType,
     embedId: "pto-LpvfprA",
+  },
+  {
+    id: 10,
+    org: "MIRANTIS · CLIENT WORK",
+    title: "Token Factory Demo Video",
+    link: "https://www.youtube.com/watch?v=ZM2JIAo23xY",
+    description: "The first demo in the Token Factory series I produced for Mirantis, showing managed AI inference running across a GPU cloud.",
+    embedType: "youtube" as EmbedType,
+    embedId: "ZM2JIAo23xY",
   },
   {
     id: 1,
