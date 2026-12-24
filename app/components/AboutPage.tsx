@@ -102,7 +102,7 @@ export default function AboutPage() {
               <a href="https://linearb.io" target="_blank" rel="noopener noreferrer" className="about-inline-link">LinearB</a>, and{" "}
               <a href="https://hazelcast.com" target="_blank" rel="noopener noreferrer" className="about-inline-link">Hazelcast</a> that
               meant developer portals, onboarding flows, and programs that turned engineers into
-              advocates. At{" "}
+              advocates. For my client{" "}
               <a href="https://www.mirantis.com" target="_blank" rel="noopener noreferrer" className="about-inline-link">Mirantis</a>, it means
               making AI inference infrastructure make sense to the teams who run it. Outside work, it means the{" "}
               <a href="https://miakingtide.com/books/" target="_blank" rel="noopener noreferrer" className="about-inline-link">Mia Kingtide Ocean Adventures</a>{" "}
