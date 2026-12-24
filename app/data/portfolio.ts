@@ -469,6 +469,15 @@ export const videos = [
     embedId: "pto-LpvfprA",
   },
   {
+    id: 10,
+    org: "MIRANTIS · CLIENT WORK",
+    title: "Mirantis k0rdent AI Demo",
+    link: "https://www.youtube.com/watch?v=7PtSLOVqg0c",
+    description: "A product demo of Mirantis k0rdent AI that I made for my client Mirantis, published on the Mirantis YouTube channel.",
+    embedType: "youtube" as EmbedType,
+    embedId: "7PtSLOVqg0c",
+  },
+  {
     id: 1,
     org: "THE TECH INTERACTIVE",
     title: "Interact Conference Keynote",
