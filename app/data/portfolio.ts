@@ -469,15 +469,6 @@ export const videos = [
     embedId: "pto-LpvfprA",
   },
   {
-    id: 10,
-    org: "MIRANTIS · CLIENT WORK",
-    title: "Token Factory Demo Video",
-    link: "https://www.youtube.com/watch?v=ZM2JIAo23xY",
-    description: "The first demo in the Token Factory series I produced for Mirantis, showing managed AI inference running across a GPU cloud.",
-    embedType: "youtube" as EmbedType,
-    embedId: "ZM2JIAo23xY",
-  },
-  {
     id: 1,
     org: "THE TECH INTERACTIVE",
     title: "Interact Conference Keynote",
