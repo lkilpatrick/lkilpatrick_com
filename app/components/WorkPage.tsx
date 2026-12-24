@@ -6,6 +6,7 @@ import { onboardingDocs } from "../data/portfolio";
 // ─── Docs Section ─────────────────────────────────────────────────────────────
 
 const PORTAL_SCREENSHOTS: Record<string, string> = {
+  "Mia Kingtide's Great Tide Pool":   "/screenshots/work-great-tide-pool.jpg",
   "Sanctuary Cruises":               "/screenshots/work-sanctuary-cruises.jpg",
   "Mise & Co.":                      "/screenshots/work-mise-and-co.jpg",
   "Mia Kingtide":                    "/screenshots/work-mia-kingtide.png",
@@ -70,9 +71,9 @@ function PortalRow({ item, screenshot, index }: {
 }
 
 export default function WorkPage() {
-  const latestWebsites = onboardingDocs.highlights.slice(0, 4);
+  const latestWebsites = onboardingDocs.highlights.slice(0, 5);
   const allDocs = [
-    ...onboardingDocs.highlights.slice(4).filter(item => item.title !== "Pitter Patter Diving"),
+    ...onboardingDocs.highlights.slice(5).filter(item => item.title !== "Pitter Patter Diving"),
     ...onboardingDocs.cards.map(c => ({
       label: c.tag,
       title: c.title,
