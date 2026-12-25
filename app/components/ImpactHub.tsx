@@ -219,7 +219,7 @@ export default function ImpactHub() {
                 <div className="ih-four-type" style={{ color: "var(--color-primary)" }}>MARKETPLACE ECOSYSTEMS</div>
               </div>
               <a href="https://marketplace.atlassian.com/" target="_blank" rel="noopener noreferrer" className="ih-card-screenshot-wrap">
-                <Image src="/screenshots/impact-atlassian.jpg" alt="Atlassian Marketplace" width={640} height={320} className="ih-card-screenshot" />
+                <Image src="/screenshots/impact-atlassian.webp" alt="Atlassian Marketplace" width={1000} height={500} loading="eager" className="ih-card-screenshot" />
                 <span className="ih-card-screenshot-label">marketplace.atlassian.com</span>
               </a>
               <div className="ih-four-body">
@@ -239,7 +239,7 @@ export default function ImpactHub() {
                 <div className="ih-four-type" style={{ color: "var(--color-primary-light)" }}>API ADOPTION</div>
               </div>
               <a href="https://www.nutanix.dev/" target="_blank" rel="noopener noreferrer" className="ih-card-screenshot-wrap">
-                <Image src="/screenshots/impact-nutanix.jpg" alt="Nutanix.dev" width={640} height={320} className="ih-card-screenshot" />
+                <Image src="/screenshots/impact-nutanix.webp" alt="Nutanix.dev" width={1000} height={500} loading="eager" className="ih-card-screenshot" />
                 <span className="ih-card-screenshot-label">nutanix.dev</span>
               </a>
               <div className="ih-four-body">
@@ -259,7 +259,7 @@ export default function ImpactHub() {
                 <div className="ih-four-type" style={{ color: "var(--color-accent)" }}>DEVELOPER TOOLS</div>
               </div>
               <a href="https://linearb.io/" target="_blank" rel="noopener noreferrer" className="ih-card-screenshot-wrap">
-                <Image src="/screenshots/impact-linearb.jpg" alt="LinearB" width={640} height={320} className="ih-card-screenshot" />
+                <Image src="/screenshots/impact-linearb.webp" alt="LinearB" width={1000} height={500} className="ih-card-screenshot" />
                 <span className="ih-card-screenshot-label">linearb.io</span>
               </a>
               <div className="ih-four-body">
@@ -279,7 +279,7 @@ export default function ImpactHub() {
                 <div className="ih-four-type" style={{ color: "var(--color-success)" }}>THE LEGO BRICK</div>
               </div>
               <a href="https://sencha.com/" target="_blank" rel="noopener noreferrer" className="ih-card-screenshot-wrap">
-                <Image src="/screenshots/impact-sencha.jpg" alt="Sencha" width={640} height={320} className="ih-card-screenshot" />
+                <Image src="/screenshots/impact-sencha.webp" alt="Sencha" width={1000} height={500} className="ih-card-screenshot" />
                 <span className="ih-card-screenshot-label">sencha.com</span>
               </a>
               <div className="ih-four-body">

@@ -6,11 +6,13 @@ import { aiLeadership, personalInfo } from "../data/portfolio";
 import ContactModal from "./ContactModal";
 
 const COMPANIES = [
+  { label: "Sencha", href: "https://sencha.com/" },
   { label: "Atlassian", href: "https://www.atlassian.com/" },
   { label: "Nutanix", href: "https://www.nutanix.com/" },
   { label: "Hazelcast", href: "https://hazelcast.com/" },
   { label: "LinearB", href: "https://linearb.io/" },
   { label: "Harness", href: "https://www.harness.io/" },
+  { label: "Mirantis (client)", href: "https://www.mirantis.com/" },
 ];
 
 export default function Hero() {
@@ -29,7 +31,7 @@ export default function Hero() {
           <div className="hero-text">
             <div className="hero-eyebrow">
               <span className="hero-eyebrow-dot" />
-              Technology Executive &nbsp;&middot;&nbsp; AI Builder &nbsp;&middot;&nbsp; <strong style={{color:"var(--color-primary)"}}>Developer Experience Leader</strong>
+              <span>Technology Executive &middot; AI Builder &middot; <strong>Developer Experience Leader</strong></span>
             </div>
 
             <h1 className="hero-headline">
@@ -178,8 +180,6 @@ export default function Hero() {
           text-transform: uppercase;
           color: var(--color-primary);
           margin-bottom: 28px;
-          opacity: 0;
-          animation: fadeUp 0.5s ease 0.05s forwards;
           background: var(--color-bg-alt);
           border: 1px solid var(--color-border);
           padding: 6px 14px;
@@ -200,8 +200,6 @@ export default function Hero() {
           color: var(--heading);
           margin-bottom: 6px;
           letter-spacing: -0.5px;
-          opacity: 0;
-          animation: fadeUp 0.6s ease 0.15s forwards;
         }
         .hero-subheadline {
           font-family: var(--font-serif), Georgia, serif;
@@ -211,8 +209,6 @@ export default function Hero() {
           letter-spacing: -0.5px;
           margin-bottom: 28px;
           color: var(--color-primary);
-          opacity: 0;
-          animation: fadeUp 0.6s ease 0.22s forwards;
         }
 
         .hero-byline {
@@ -221,8 +217,6 @@ export default function Hero() {
           color: var(--color-primary);
           font-style: italic;
           margin-bottom: 28px;
-          opacity: 0;
-          animation: fadeUp 0.6s ease 0.26s forwards;
           letter-spacing: 0.2px;
           text-align: right;
           max-width: 560px;
@@ -245,8 +239,6 @@ export default function Hero() {
           line-height: 1.8;
           margin-bottom: 20px;
           max-width: 560px;
-          opacity: 0;
-          animation: fadeUp 0.6s ease 0.30s forwards;
         }
 
         .hero-proof-chips {
@@ -254,8 +246,6 @@ export default function Hero() {
           flex-wrap: wrap;
           gap: 8px;
           margin-bottom: 28px;
-          opacity: 0;
-          animation: fadeUp 0.6s ease 0.34s forwards;
         }
         .hero-chip {
           font-family: var(--font-mono), monospace;
@@ -266,7 +256,7 @@ export default function Hero() {
           border-radius: 99px;
           text-decoration: none;
           transition: all 0.2s;
-          white-space: nowrap;
+          text-align: center;
         }
         .hero-chip--blue {
           color: var(--color-primary);
@@ -307,8 +297,6 @@ export default function Hero() {
           flex-wrap: wrap;
           gap: 12px;
           margin-bottom: 20px;
-          opacity: 0;
-          animation: fadeUp 0.6s ease 0.42s forwards;
         }
         .btn-primary {
           display: inline-flex;
@@ -380,8 +368,6 @@ export default function Hero() {
           flex-wrap: wrap;
           gap: 20px;
           margin-bottom: 20px;
-          opacity: 0;
-          animation: fadeUp 0.6s ease 0.48s forwards;
         }
         .hero-meta-item {
           font-family: var(--font-mono), monospace;
@@ -418,8 +404,6 @@ export default function Hero() {
           align-items: center;
           gap: 8px;
           margin-top: 0;
-          opacity: 0;
-          animation: fadeUp 0.6s ease 0.56s forwards;
         }
         .hero-company-label {
           font-family: var(--font-mono), monospace;
@@ -449,8 +433,6 @@ export default function Hero() {
         /* Photo */
         .hero-photo-wrap {
           position: relative;
-          opacity: 0;
-          animation: fadeUp 0.7s ease 0.3s forwards;
           align-self: center;
         }
         .hero-photo-ring {
@@ -559,9 +541,8 @@ export default function Hero() {
           }
         }
 
-        @keyframes fadeUp {
-          from { opacity: 0; transform: translateY(18px); }
-          to   { opacity: 1; transform: translateY(0); }
+        @media (prefers-reduced-motion: reduce) {
+          .hero-pulse { animation: none; }
         }
 
         @media (max-width: 960px) {
@@ -573,7 +554,7 @@ export default function Hero() {
           .hero-eyebrow { justify-content: center; }
           .hero-sub { max-width: 100%; }
           .hero-ctas { justify-content: center; }
-          .hero-meta { justify-content: center; }
+          .hero-proof-chips, .hero-meta { justify-content: center; }
           .hero-company-strip { justify-content: center; }
           .hero-photo-wrap { justify-self: center; order: -1; }
           .hero-photo-ring { width: 220px; height: 220px; }
@@ -582,6 +563,8 @@ export default function Hero() {
         }
         @media (max-width: 600px) {
           .hero-section { padding-top: 80px; }
+          .hero-eyebrow { text-wrap: balance; }
+          .hero-eyebrow-dot { display: none; }
           .hero-inner { padding: 0 20px 56px; }
           .hero-stats-inner { grid-template-columns: repeat(2, 1fr); }
           .hero-stat:nth-child(2) { border-right: none; }

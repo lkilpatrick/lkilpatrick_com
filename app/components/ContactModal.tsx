@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { X } from "lucide-react";
 import { trackEvent } from "../lib/analytics";
 
 interface ContactModalProps {
@@ -72,7 +73,9 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
     <>
       <div className="modal-backdrop" onClick={handleClose} />
       <div className="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-        <button className="modal-close" onClick={handleClose} aria-label="Close">✕</button>
+        <button className="modal-close" onClick={handleClose} aria-label="Close">
+          <X size={20} aria-hidden="true" />
+        </button>
 
         <div className="modal-eyebrow">Contact</div>
         <h2 id="modal-title" className="modal-title">Get In Touch</h2>
@@ -165,6 +168,8 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
           padding: 40px;
           width: 100%;
           max-width: 480px;
+          max-height: calc(100dvh - 32px);
+          overflow-y: auto;
           box-shadow: 0 24px 80px rgba(0,0,0,0.4);
           animation: slideUp 0.25s ease;
         }
@@ -177,7 +182,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
           color: var(--text-dim);
           font-size: 16px;
           cursor: pointer;
-          padding: 6px 10px;
+          padding: 10px;
           border-radius: 6px;
           transition: color 0.2s, background 0.2s;
           line-height: 1;

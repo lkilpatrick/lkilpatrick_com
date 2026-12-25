@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { DM_Sans, DM_Serif_Display, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { socialImage } from "./lib/social";
 import { GA_MEASUREMENT_ID } from "./lib/analytics";
 
 const dmSans = DM_Sans({
@@ -34,6 +35,7 @@ export const metadata: Metadata = {
     apple: [{ url: "/favicon.svg", type: "image/svg+xml" }],
   },
   openGraph: {
+    images: [socialImage],
     title: "Luke Kilpatrick | Technology Executive, AI Builder & Developer Experience Leader",
     description:
       "Technology executive and hands-on builder working since 1996 across developer platforms, developer experience, applied AI, product strategy, and technology adoption.",
@@ -43,6 +45,7 @@ export const metadata: Metadata = {
     type: "website",
   },
   twitter: {
+    images: [socialImage],
     card: "summary_large_image",
     title: "Luke Kilpatrick | Technology Executive & AI Builder",
     description: "Technology executive and hands-on builder working since 1996 across developer platforms, applied AI, product strategy, and adoption.",

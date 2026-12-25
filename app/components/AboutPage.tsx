@@ -4,6 +4,20 @@ import Image from "next/image";
 import { useEffect } from "react";
 import { aiLeadership, publicService, socialAccounts } from "../data/portfolio";
 
+const novels = [
+  { title: "The Octopus' Gift", img: "/covers/mia/the-octopus-gift.webp", w: 520, h: 832, link: "https://miakingtide.com/books/the-octopus-gift/" },
+  { title: "Guardian of the Coast", img: "/covers/mia/guardian-of-the-coast.webp", w: 520, h: 832, link: "https://miakingtide.com/books/guardian-of-the-coast/" },
+  { title: "Journey to the Sea of Cortez", img: "/covers/mia/journey-to-the-sea-of-cortez.webp", w: 520, h: 832, link: "https://miakingtide.com/books/journey-to-the-sea-of-cortez/" },
+  { title: "The Vanishing Sanctuary", img: "/covers/mia/the-vanishing-sanctuary.webp", w: 520, h: 832, link: "https://miakingtide.com/books/the-vanishing-sanctuary/" },
+];
+
+const activityBooks = [
+  { title: "Ocean Adventure Coloring Book", img: "/covers/mia/ocean-adventure-coloring-book.webp", w: 520, h: 670, link: "https://miakingtide.com/books/activity/ocean-adventure-coloring-book/" },
+  { title: "Ocean Explorer Activities", img: "/covers/mia/ocean-explorer-activities.webp", w: 520, h: 660, link: "https://miakingtide.com/books/activity/ocean-explorer-activities/" },
+  { title: "Ocean Explorer Field Log", img: "/covers/mia/ocean-explorer-field-log.webp", w: 520, h: 710, link: "https://miakingtide.com/books/activity/ocean-explorer-field-log/" },
+  { title: "Ocean Explorer Lab", img: "/covers/mia/ocean-explorer-lab.webp", w: 520, h: 744, link: "https://miakingtide.com/books/activity/ocean-explorer-lab/" },
+];
+
 const PLATFORM_ICONS: Record<string, string> = {
   YouTube:   "▶",
   TikTok:    "♪",
@@ -123,7 +137,7 @@ export default function AboutPage() {
                 <div className="about-stat-label">Started Building</div>
               </div>
               <div className="about-stat">
-                <div className="about-stat-value">7</div>
+                <div className="about-stat-value">{novels.length + activityBooks.length}</div>
                 <div className="about-stat-label">Featured Books Published</div>
               </div>
               <div className="about-stat">
@@ -254,8 +268,8 @@ export default function AboutPage() {
               <p className="about-desc">
                 Scientists at <strong>MBARI</strong>, <strong>Hopkins Marine Station</strong>, and{" "}
                 <strong>Moss Landing Marine Labs</strong> reviewed the books for scientific accuracy.
-                Physical copies sailed aboard the <strong>Western Flyer</strong> — John Steinbeck and
-                Ed Ricketts&apos; legendary vessel — on its restored voyage back to the Sea of Cortez.
+                The books sailed to the Sea of Cortez aboard the restored <strong>Western Flyer</strong>,
+                the vessel that carried John Steinbeck and Ed Ricketts.
                 Featured in <strong>Monterey County NOW</strong>.
               </p>
 
@@ -301,12 +315,7 @@ export default function AboutPage() {
           {/* ── Novels: image-only cover gallery ── */}
           <div className="about-section-eyebrow" style={{ marginTop: 42 }}>The Four Novels</div>
           <div className="about-mia-covers about-mia-covers--art-only">
-            {[
-              { title: "The Octopus' Gift", img: "/covers/mia/the-octopus-gift.webp", w: 520, h: 832, link: "https://miakingtide.com/books/the-octopus-gift/" },
-              { title: "Guardian of the Coast", img: "/covers/mia/guardian-of-the-coast.webp", w: 520, h: 832, link: "https://miakingtide.com/books/guardian-of-the-coast/" },
-              { title: "Journey to the Sea of Cortez", img: "/covers/mia/journey-to-the-sea-of-cortez.webp", w: 520, h: 832, link: "https://miakingtide.com/books/journey-to-the-sea-of-cortez/" },
-              { title: "The Vanishing Sanctuary", img: "/covers/mia/the-vanishing-sanctuary.webp", w: 520, h: 832, link: "https://miakingtide.com/books/the-vanishing-sanctuary/" },
-            ].map((book) => (
+            {novels.map((book) => (
               <a key={book.title} href={book.link} target="_blank" rel="noopener noreferrer" aria-label={`Explore ${book.title} on Mia Kingtide`} className="about-book-cover-link about-book-cover-link--art-only">
                 <Image src={book.img} alt={`Cover of ${book.title}`} width={book.w} height={book.h} className="about-book-cover about-book-cover--art-only" />
               </a>
@@ -316,12 +325,7 @@ export default function AboutPage() {
           {/* ── Coloring book and Ocean Explorer series: image-only gallery ── */}
           <div className="about-section-eyebrow" style={{ marginTop: 48 }}>Coloring &amp; Ocean Explorer Books</div>
           <div className="about-mia-covers about-mia-covers--art-only">
-            {[
-              { title: "Ocean Adventure Coloring Book", img: "/covers/mia/ocean-adventure-coloring-book.webp", w: 520, h: 670, link: "https://miakingtide.com/books/activity/ocean-adventure-coloring-book/" },
-              { title: "Ocean Explorer Activities", img: "/covers/mia/ocean-explorer-activities.webp", w: 520, h: 660, link: "https://miakingtide.com/books/activity/ocean-explorer-activities/" },
-              { title: "Ocean Explorer Field Log", img: "/covers/mia/ocean-explorer-field-log.webp", w: 520, h: 710, link: "https://miakingtide.com/books/activity/ocean-explorer-field-log/" },
-              { title: "Ocean Explorer Lab", img: "/covers/mia/ocean-explorer-lab.webp", w: 520, h: 744, link: "https://miakingtide.com/books/activity/ocean-explorer-lab/" },
-            ].map((book) => (
+            {activityBooks.map((book) => (
               <a key={book.title} href={book.link} target="_blank" rel="noopener noreferrer" aria-label={`Explore ${book.title} on Mia Kingtide`} className="about-book-cover-link about-book-cover-link--art-only">
                 <Image src={book.img} alt={`Cover of ${book.title}`} width={book.w} height={book.h} className="about-book-cover about-book-cover--art-only" />
               </a>
@@ -393,11 +397,11 @@ export default function AboutPage() {
           <div className="about-photo-credit">Underwater photography by Luke Kilpatrick &mdash; <a href="https://pitterpatterdiving.artstorefronts.com/" target="_blank" rel="noopener noreferrer">prints available</a></div>
 
           <div className="about-ppd-grid">
-            <a href="https://pitterpatterdiving.com/" target="_blank" rel="noopener noreferrer" className="about-ppd-card">
-              <div className="about-ppd-icon">✍</div>
-              <div className="about-ppd-label">Dive Blog &amp; Content</div>
-              <div className="about-ppd-desc">pitterpatterdiving.com — technical articles, ocean stories, AI build tutorials, and Monterey Bay guides.</div>
-              <div className="about-ppd-link">pitterpatterdiving.com →</div>
+            <a href="https://miakingtide.com/tidepool/" target="_blank" rel="noopener noreferrer" className="about-ppd-card">
+              <div className="about-ppd-icon">🐙</div>
+              <div className="about-ppd-label">Great Tide Pool</div>
+              <div className="about-ppd-desc">Explore the Pacific Grove tide pool I mapped using coastal survey data, photos and underwater footage.</div>
+              <div className="about-ppd-link">Explore in 3D →</div>
             </a>
             <a href="https://www.tiktok.com/@pitterpatterdiving" target="_blank" rel="noopener noreferrer" className="about-ppd-card">
               <div className="about-ppd-icon">♪</div>
@@ -423,11 +427,11 @@ export default function AboutPage() {
               <div className="about-ppd-desc">Fine art prints from Monterey Bay — nudibranchs, sea otters, kelp forests, and the creatures of the California coast.</div>
               <div className="about-ppd-link">Art store →</div>
             </a>
-            <a href="https://pitterpatterdiving.com/i-built-an-ai-agent-that-monitors-my-boats-while-i-sleep-and-you-can-use-it-too/" target="_blank" rel="noopener noreferrer" className="about-ppd-card">
+            <a href="/work/#boat-monitoring" className="about-ppd-card">
               <div className="about-ppd-icon">🤖</div>
               <div className="about-ppd-label">AI Boat Monitoring Agent</div>
-              <div className="about-ppd-desc">Python + Victron VRM API. Queries live telemetry overnight and sends a daily status report. Open-source. See Work page for technical depth.</div>
-              <div className="about-ppd-link">Read the build →</div>
+              <div className="about-ppd-desc">One morning email shows battery charge, solar output and alarms for both boats.</div>
+              <div className="about-ppd-link">See how it works →</div>
             </a>
           </div>
         </div>
@@ -443,7 +447,7 @@ export default function AboutPage() {
               <p>{publicService.description}</p>
             </div>
             <a href={publicService.link} target="_blank" rel="noopener noreferrer" className="about-pill">
-              Political site →
+              Serving Sand City →
             </a>
           </div>
         </div>

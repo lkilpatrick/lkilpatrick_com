@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "node scripts/windows-export.mjs",
     "start": "next start",
     "lint": "eslint",
     "screenshots": "node scripts/screenshots.mjs"

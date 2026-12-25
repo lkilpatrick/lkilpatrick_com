@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -28,6 +29,9 @@ export default function Navbar() {
 
   return (
     <>
+      <a className="skip-link" href="#main-content" onClick={() => setMenuOpen(false)}>
+        Skip to content
+      </a>
       <nav className={`site-nav${scrolled ? " site-nav--scrolled" : ""}`}>
         <div className="nav-inner">
           <Link href="/" className="nav-logo">LK</Link>
@@ -51,8 +55,9 @@ export default function Navbar() {
               className="hamburger"
               onClick={() => setMenuOpen(o => !o)}
               aria-label="Toggle menu"
+              aria-expanded={menuOpen}
             >
-              {menuOpen ? "✕" : "☰"}
+              {menuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
             </button>
           </div>
         </div>
@@ -225,6 +230,7 @@ export default function Navbar() {
         .mobile-link--active { color: var(--color-primary); font-weight: 700; }
         @media (max-width: 680px) {
           .nav-links { display: none; }
+          .nav-controls { margin-left: auto; }
           .hamburger { display: flex; }
         }
       `}</style>

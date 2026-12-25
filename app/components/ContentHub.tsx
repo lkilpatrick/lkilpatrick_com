@@ -1,12 +1,16 @@
 "use client";
 
+import { useState } from "react";
+import { Play } from "lucide-react";
 import Image from "next/image";
 import { technicalContent, videos } from "../data/portfolio";
 
 // ─── Screenshots map ─────────────────────────────────────────────────────────
 
 const WRITING_SCREENSHOTS: Record<number, string> = {
-  1: "/screenshots/content-ai-agent-boats.jpg",
+  1: "/screenshots/boat-daily-check.webp",
+  7: "/screenshots/content-mirantis-demand.webp",
+  8: "/screenshots/content-mirantis-dedicated.webp",
   6: "/screenshots/content-mirantis-token-factory.jpg",
   2: "/screenshots/content-duplocloud-prompts.webp",
   3: "/screenshots/content-duplocloud-paas.webp",
@@ -21,7 +25,7 @@ const TAG_STYLES: Record<string, { color: string; bg: string; border: string }> 
 
 // ─── Writing card ─────────────────────────────────────────────────────────────
 
-function WritingCard({ item }: { item: typeof technicalContent[0] }) {
+function WritingCard({ item, eager }: { item: typeof technicalContent[0]; eager: boolean }) {
   const screenshot = WRITING_SCREENSHOTS[item.id];
   const tc = TAG_STYLES[item.tagColor] ?? TAG_STYLES.blue;
 
@@ -32,7 +36,8 @@ function WritingCard({ item }: { item: typeof technicalContent[0] }) {
           <Image
             src={screenshot}
             alt={item.title}
-            width={600} height={340}
+            width={1000} height={625}
+            loading={eager ? "eager" : "lazy"}
             style={{ width: "100%", height: "auto", display: "block" }}
           />
         </a>
@@ -58,26 +63,48 @@ function WritingCard({ item }: { item: typeof technicalContent[0] }) {
 
 // ─── Video card ──────────────────────────────────────────────────────────────
 
-function getEmbedSrc(type: string, id: string) {
-  if (type === "youtube") return `https://www.youtube.com/embed/${id}?rel=0&modestbranding=1`;
-  if (type === "vimeo")   return `https://player.vimeo.com/video/${id}?title=0&byline=0&portrait=0`;
+function getEmbedSrc(video: typeof videos[number]) {
+  if (video.embedType === "youtube") {
+    const start = new URL(video.link).searchParams.get("t");
+    return `https://www.youtube-nocookie.com/embed/${video.embedId}?autoplay=1&rel=0${start ? "&start=" + start : ""}`;
+  }
+  if (video.embedType === "vimeo") {
+    return `https://player.vimeo.com/video/${video.embedId}?autoplay=1&title=0&byline=0&portrait=0`;
+  }
   return null;
 }
 
-function VideoCard({ video }: { video: typeof videos[0] }) {
-  const src = getEmbedSrc(video.embedType, video.embedId);
+function VideoCard({ video, eager, active, onPlay }: {
+  video: typeof videos[number];
+  eager: boolean;
+  active: boolean;
+  onPlay: () => void;
+}) {
+  const src = getEmbedSrc(video);
   return (
     <div className="ch-video-card">
       {src ? (
         <div className="ch-video-embed">
-          <iframe
-            src={src}
-            title={video.title}
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-            loading="lazy"
-            style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", border: "none" }}
-          />
+          {active ? (
+            <iframe
+              ref={frame => { frame?.focus({ preventScroll: true }); }}
+              src={src}
+              title={video.title}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            />
+          ) : (
+            <button type="button" className="ch-video-play" onClick={onPlay} aria-label={`Play ${video.title}`}>
+              <Image
+                src={`/posters/${video.embedId}.webp`}
+                width={640}
+                height={360}
+                loading={eager ? "eager" : "lazy"}
+                alt=""
+              />
+              <span><Play size={22} fill="currentColor" aria-hidden="true" /></span>
+            </button>
+          )}
         </div>
       ) : (
         <div className="ch-video-link-placeholder">
@@ -100,6 +127,8 @@ function VideoCard({ video }: { video: typeof videos[0] }) {
 // ─── Main component ───────────────────────────────────────────────────────────
 
 export default function ContentHub() {
+  const [activeVideo, setActiveVideo] = useState<number | null>(null);
+
   return (
     <>
       {/* ── Page header ── */}
@@ -122,7 +151,15 @@ export default function ContentHub() {
                 <h2 className="ch-col-title">On stage and on camera.</h2>
               </div>
               <div className="ch-video-stack">
-                {videos.map(v => <VideoCard key={v.id} video={v} />)}
+                {videos.map((video, index) => (
+                  <VideoCard
+                    key={video.id}
+                    video={video}
+                    eager={index === 0}
+                    active={activeVideo === video.id}
+                    onPlay={() => setActiveVideo(video.id)}
+                  />
+                ))}
               </div>
             </div>
 
@@ -133,13 +170,13 @@ export default function ContentHub() {
                 <h2 className="ch-col-title">Articles, tutorials, and guides.</h2>
               </div>
               <div className="ch-writing-stack">
-                {technicalContent.map(item => (
-                  <WritingCard key={item.id} item={item} />
+                {technicalContent.map((item, index) => (
+                  <WritingCard key={item.id} item={item} eager={index === 0} />
                 ))}
               </div>
               <div className="ch-more-links">
-                <a href="https://pitterpatterdiving.com/" target="_blank" rel="noopener noreferrer" className="ch-more-btn">
-                  More on the blog →
+                <a href="https://www.mirantis.com/blog/authors/luke-kilpatrick/" target="_blank" rel="noopener noreferrer" className="ch-more-btn">
+                  More writing at Mirantis →
                 </a>
               </div>
             </div>
@@ -212,9 +249,35 @@ export default function ContentHub() {
         }
         .ch-video-embed {
           position: relative;
-          padding-bottom: 56.25%;
-          height: 0;
-          background: #000;
+          aspect-ratio: 16 / 9;
+          background: var(--color-primary-dark);
+        }
+        .ch-video-embed iframe, .ch-video-play, .ch-video-play img {
+          display: block;
+          width: 100%;
+          height: 100%;
+          border: 0;
+        }
+        .ch-video-play { cursor: pointer; }
+        .ch-video-play:focus-visible {
+          outline: 4px solid var(--color-accent);
+          outline-offset: -4px;
+        }
+        .ch-video-play span {
+          position: absolute;
+          bottom: 16px;
+          left: 16px;
+          display: grid;
+          place-items: center;
+          width: 60px;
+          height: 44px;
+          color: white;
+          border-radius: 10px;
+          background: var(--color-primary-dark);
+          border: 1px solid rgba(255,255,255,0.7);
+        }
+        .ch-video-play:hover span, .ch-video-play:focus-visible span {
+          background: var(--color-accent-hover);
         }
         .ch-video-link-placeholder {
           height: 120px;

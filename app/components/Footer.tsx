@@ -18,24 +18,22 @@ export default function Footer() {
       <ContactModal isOpen={contactOpen} onClose={() => setContactOpen(false)} />
       <footer style={{ background: "var(--color-bg-footer)", padding: "48px 0", textAlign: "center" }}>
         <div style={{ maxWidth: 860, margin: "0 auto", padding: "0 24px" }}>
-          <div style={{ display: "flex", justifyContent: "center", flexWrap: "wrap", alignItems: "center", gap: 0, marginBottom: 20 }}>
+          <div className="footer-links">
             {EXT_LINKS.map((link) => (
-              <span key={link.label} style={{ display: "inline-flex", alignItems: "center" }}>
-                <a
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="footer-link"
-                >
-                  {link.label}
-                </a>
-                <span style={{ color: "rgba(255,255,255,0.2)", padding: "0 8px", fontSize: 12, userSelect: "none" }}>·</span>
-              </span>
+              <a
+                key={link.label}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="footer-link"
+              >
+                {link.label}
+              </a>
             ))}
             <button
               onClick={() => setContactOpen(true)}
               className="footer-link"
-              style={{ cursor: "pointer", font: "inherit" }}
+              type="button"
             >
               Email
             </button>

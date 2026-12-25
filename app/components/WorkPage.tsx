@@ -6,31 +6,34 @@ import { onboardingDocs } from "../data/portfolio";
 // ─── Docs Section ─────────────────────────────────────────────────────────────
 
 const PORTAL_SCREENSHOTS: Record<string, string> = {
-  "Mia Kingtide's Great Tide Pool":   "/screenshots/work-great-tide-pool.jpg",
-  "Sanctuary Cruises":               "/screenshots/work-sanctuary-cruises.jpg",
-  "Mise & Co.":                      "/screenshots/work-mise-and-co.jpg",
-  "Mia Kingtide":                    "/screenshots/work-mia-kingtide.png",
-  "Kilpatrick for Sand City Council": "/screenshots/work-sand-city-council.png",
-  "Nutanix.dev — Developer Portal":  "/screenshots/nutanix-dev.jpg",
-  "gitStream Documentation Portal":  "/screenshots/gitstream-docs.jpg",
-  "Harness CI Release Notes":        "/screenshots/harness-ci.jpg",
-  "OpenSTR":                         "/screenshots/openstr.jpg",
+  "Mia Kingtide's Great Tide Pool":   "/screenshots/work-great-tide-pool.webp",
+  "Sanctuary Cruises":               "/screenshots/work-sanctuary-cruises.webp",
+  "Mise & Co.":                      "/screenshots/work-mise-and-co.webp",
+  "Mia Kingtide":                    "/screenshots/work-mia-kingtide.webp",
+  "Kilpatrick for Sand City Council": "/screenshots/work-sand-city-council.webp",
+  "Nutanix.dev — Developer Portal":  "/screenshots/nutanix-dev.webp",
+  "gitStream Documentation Portal":  "/screenshots/gitstream-docs.webp",
+  "Harness CI Release Notes":        "/screenshots/harness-ci.webp",
+  "AI Boat Monitoring Agent":        "/screenshots/boat-daily-check.webp",
+  "OpenSTR":                         "/screenshots/openstr.webp",
 };
 
-function PortalRow({ item, screenshot, index }: {
-  item: { label: string; title: string; link: string; org: string; description: string; primaryLinkText?: string; extraLink?: { text: string; href: string }; secondaryLink?: { text: string; href: string } };
+function PortalRow({ item, screenshot, index, eager = false }: {
+  item: { id?: string; label: string; title: string; link: string; org: string; description: string; primaryLinkText?: string; extraLink?: { text: string; href: string }; secondaryLink?: { text: string; href: string } };
   screenshot: string | undefined;
   index: number;
+  eager?: boolean;
 }) {
   const isEven = index % 2 === 0;
   return (
-    <div className={`wp-portal-row${isEven ? "" : " wp-portal-row--reverse"}`}>
+    <div id={item.id} className={`wp-portal-row${isEven ? "" : " wp-portal-row--reverse"}`}>
       <a href={item.link} target="_blank" rel="noopener noreferrer" className="wp-portal-img-wrap">
         {screenshot ? (
           <Image
             src={screenshot}
             alt={`Screenshot of ${item.title}`}
-            width={600} height={380}
+            width={1000} height={item.title === "Sanctuary Cruises" ? 563 : 625}
+            loading={eager ? "eager" : "lazy"}
             style={{ width: "100%", height: "auto", display: "block" }}
           />
         ) : (
@@ -71,9 +74,8 @@ function PortalRow({ item, screenshot, index }: {
 }
 
 export default function WorkPage() {
-  const latestWebsites = onboardingDocs.highlights.slice(0, 5);
   const allDocs = [
-    ...onboardingDocs.highlights.slice(5).filter(item => item.title !== "Pitter Patter Diving"),
+    ...onboardingDocs.highlights.filter(item => item.title !== "Pitter Patter Diving"),
     ...onboardingDocs.cards.map(c => ({
       label: c.tag,
       title: c.title,
@@ -96,12 +98,13 @@ export default function WorkPage() {
             <h2 className="wp-section-title">What I built, who it serves, and why it matters.</h2>
           </div>
           <div style={{ display: "grid", gap: 52 }}>
-            {latestWebsites.map((item, i) => (
+            {onboardingDocs.recent.map((item, i) => (
               <PortalRow
                 key={item.title}
                 item={item}
                 screenshot={PORTAL_SCREENSHOTS[item.title]}
                 index={i}
+                eager={i === 0}
               />
             ))}
           </div>
@@ -456,6 +459,7 @@ export default function WorkPage() {
 
         /* ── Portal rows ── */
         .wp-portal-row {
+          scroll-margin-top: 84px;
           display: grid;
           grid-template-columns: 1fr 1fr;
           gap: 48px;
@@ -517,10 +521,8 @@ export default function WorkPage() {
           font-family: var(--font-mono), monospace;
           font-size: 11px;
           color: var(--color-primary-light);
-          border-bottom: 1px solid var(--color-primary-light);
-          padding-bottom: 1px;
-          display: block;
-          margin-bottom: 16px;
+          text-decoration: underline;
+          text-underline-offset: 3px;
         }
         .wp-portal-ctas {
           display: flex;

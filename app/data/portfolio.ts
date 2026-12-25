@@ -31,9 +31,9 @@ export const aiLeadership = {
 };
 
 export const publicService = {
-  title: "Sand City Councilmember-Elect · Elected November 2026",
+  title: "Sand City Council Member",
   description:
-    "Elected to the Sand City City Council in November 2026 and taking office in December. Public service alongside my technology career, with a focus on economic development, effective government, and the responsible use of technology.",
+    "I was elected in November 2026 and took office in December. On the council, I focus on economic development, effective government, and the responsible use of technology.",
   link: "https://kilpatrick4sandcity.org",
 };
 
@@ -109,6 +109,8 @@ export const capabilities = [
   },
 ];
 
+const boatDailyCheck = "https://github.com/lkilpatrick/boat-daily-check";
+
 export const selectedSystems = [
   {
     id: 1,
@@ -119,9 +121,9 @@ export const selectedSystems = [
     description:
       "Python agent that queries the Victron VRM API on a cron schedule, processes live boat power and battery telemetry, and sends a formatted daily email report. Reverse-engineered an undocumented API, published the reference docs, and open-sourced the project.",
     highlights: ["Python agent", "Victron VRM API", "Cron automation", "Open source"],
-    link: "https://pitterpatterdiving.com/i-built-an-ai-agent-that-monitors-my-boats-while-i-sleep-and-you-can-use-it-too/",
+    link: boatDailyCheck,
     proof: "Applied AI + automation. A real system solving a real problem.",
-    screenshot: "/screenshots/content-ai-agent-boats.jpg",
+    screenshot: "/screenshots/boat-daily-check.webp",
   },
   {
     id: 2,
@@ -209,7 +211,7 @@ export const contentPreviews = [
     type: "Article",
     org: "Personal",
     title: "I Built an AI Agent That Monitors My Boats While I Sleep",
-    link: "https://pitterpatterdiving.com/i-built-an-ai-agent-that-monitors-my-boats-while-i-sleep-and-you-can-use-it-too/",
+    link: boatDailyCheck,
     description: "Python + Victron VRM API + cron. A real working AI agent with open-source code and published API docs.",
   },
   {
@@ -255,7 +257,7 @@ export const contentPreviews = [
 ];
 
 export const onboardingDocs = {
-  highlights: [
+  recent: [
     {
       label: "Live 3D Simulation · Applied AI · Ocean Education",
       title: "Mia Kingtide's Great Tide Pool",
@@ -287,20 +289,20 @@ export const onboardingDocs = {
       link: "https://miakingtide.com/",
       org: "MIA KINGTIDE — INDEPENDENT PUBLISHING",
       description:
-        "Designed and built the online home for the Mia Kingtide ocean-adventure books, connecting a catalog of novels and activity books with educator resources, free printable samples, audiobooks and online sales. The publishing brand has sold more than 1,300 copies. Built on Astro, TypeScript and Cloudflare Workers, with Supabase and Stripe commerce integrations.",
+        "Designed and built the online home for the Mia Kingtide ocean-adventure books, connecting novels and activity books with educator resources, free printable samples, audiobooks and online sales. Readers can now explore the Great Tide Pool in 3D and meet the octopuses that live there. The publishing brand has sold more than 1,300 copies. Built on Astro, TypeScript and Cloudflare Workers, with Supabase and Stripe commerce integrations.",
       extraLink: {
         text: "Explore Books & Activities",
         href: "https://miakingtide.com/books/",
       },
     },
     {
-      label: "Campaign Website · Civic Engagement",
+      label: "Campaign Website · Resident Feedback",
       title: "Kilpatrick for Sand City Council",
       link: "https://kilpatrick4sandcity.org/",
-      org: "SAND CITY — 2026 LOCAL CAMPAIGN",
+      org: "SAND CITY · PUBLIC SERVICE",
       description:
-        "Researched, designed and built my own Sand City Council campaign website without an agency. The site brought my background, years of local advocacy and detailed positions into one accessible resource for residents, with ways to make contact and share input. I believe the website helped residents evaluate my candidacy and contributed to winning a council seat; the November 2026 results were certified on November 25. The site is evolving into an ongoing civic feedback channel.",
-      primaryLinkText: "View Campaign Site",
+        "I built my campaign website so residents could read about my local advocacy, compare my positions on city issues and ask me questions directly. The election results were certified on November 25, 2026. Since taking office in December, I’ve adapted the site so residents can share concerns, suggest questions for council meetings and find upcoming meeting dates.",
+      primaryLinkText: "View Council Member Site",
     },
     {
       label: "AI-Assisted Website — Built In 4 Hours",
@@ -310,6 +312,22 @@ export const onboardingDocs = {
       description:
         "Complete website for Chef Nubia Maia's private dining business in Portland, Oregon, built and deployed in 4 hours from first prompt. Astro 7.2 with TypeScript, static output, and the Cloudflare adapter; deployed to Cloudflare Workers with Static Assets. Prerendered HTML, Open Graph images, and trailing-slash routing for SEO; responsive WebP image pipeline via astro:assets; content collections for services, gallery, and site config; and a secure contact form with KV rate limiting, Turnstile verification, and Resend email delivery. CI/CD via GitHub Actions with lint, format, and astro check.",
     },
+    {
+      id: "boat-monitoring",
+      label: "Open Source · Python · Victron VRM API",
+      title: "AI Boat Monitoring Agent",
+      link: boatDailyCheck,
+      org: "PITTER PATTER DIVING",
+      description:
+        "I built Boat Daily Check to see how both boats made it through the night without opening two dashboards. Each morning, a scheduled OpenClaw job runs a Python script that queries the Victron VRM API for Pitter Patter and Pegasus. It combines battery charge, solar yield, shore power and active alarms in one HTML email. I published the code and setup guide so other owners can adapt the checks to their own boats.",
+      primaryLinkText: "View Code on GitHub",
+      secondaryLink: {
+        text: "Setup Guide",
+        href: `${boatDailyCheck}#quick-start`,
+      },
+    },
+  ],
+  highlights: [
     {
       label: "Developer Portal — Built From Scratch",
       title: "Nutanix.dev — Developer Portal",
@@ -447,10 +465,10 @@ export const technicalContent = [
   {
     id: 1,
     org: "PERSONAL — TECHNICAL BUILD",
-    title: "I Built an AI Agent That Monitors My Boats While I Sleep",
-    link: "https://pitterpatterdiving.com/i-built-an-ai-agent-that-monitors-my-boats-while-i-sleep-and-you-can-use-it-too/",
+    title: "Boat Daily Check — Victron Power System Monitor",
+    link: boatDailyCheck,
     description:
-      "Full technical tutorial: Python agent querying the Victron VRM API, cron-scheduled email reports, open-source on GitHub. Reverse-engineered an under-documented API and published the reference docs myself. Demonstrates the kind of hands-on, build-first content I create.",
+      "My open-source guide to reading battery and solar data through the Victron VRM API, configuring a Python script for multiple boats and scheduling a daily email report with OpenClaw.",
     tag: "Code + Tutorial",
     tagColor: "green" as const,
   },
